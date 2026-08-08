@@ -1,0 +1,16 @@
+startuml
+class Estudiante {
+  - codigo : String
+  - carrera : String
+  + matricularse() : void
+  + mostrarDatos() : void
+}
+class Curso {
+  - nombreCurso : String
+  - codigoCurso : String
+  + agregarEstudiante(e : Estudiante) : void
+  + mostrarEstudiantes() : void
+}
+Persona <|-- Estudiante
+Estudiante "*" --> "1" Curso : matricula
+@enduml

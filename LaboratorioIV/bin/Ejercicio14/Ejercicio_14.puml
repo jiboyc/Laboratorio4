@@ -1,0 +1,13 @@
+@startuml
+actor Usuario
+participant "Sistema" as Sistema
+participant "Base de Datos" as BD
+Usuario -> Sistema : Solicita consulta de estudiante
+activate Sistema
+Sistema -> BD : Busca estudiante por ID
+activate BD
+BD --> Sistema : Retorna datos del estudiante
+deactivate BD
+Sistema --> Usuario : Muestra información del estudiante
+deactivate Sistema
+@enduml
